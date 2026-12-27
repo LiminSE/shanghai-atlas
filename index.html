@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src blob: 'sha256-n59KyactC3hohXYZwcQ4PbhRF7h0kAv6EeNd3GWzHU4=' 'sha256-D9IDO9m+h6Gove91vVuR9DsJ5Rqs4649PuqTVWH6DRw='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' blob: https://*.cos.ap-chengdu.myqcloud.com; font-src data:; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src blob: 'sha256-n59KyactC3hohXYZwcQ4PbhRF7h0kAv6EeNd3GWzHU4=' 'sha256-dJfQW9HTaTO6vFaZ/VVE7RkKRRhFbFHpky4pQWovwfA='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' blob: https://*.cos.ap-chengdu.myqcloud.com; font-src data:; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#101212">
@@ -271,7 +271,7 @@ h1{margin:0;font-size:clamp(40px,3.9vw,64px);font-weight:850;line-height:1.15;le
 <script>/* Device-paired encryption. No plaintext records, cloud keys or password verifier in the public build. */
 (()=>{
 'use strict';
-const META={"proof":"rZIZq-7pdKYW-npCrK88LGcRJeq0ld52p-6Sn0dkE3kWlIpys6rZu1_uXODLw5Hy2IudFFmMXBhgaZGi","uri":"kztYQ6MCAbW-QggP4vLeoa8AbdJk27tGo1TxxIjXIkRoCYg2f_8gpjEoU1Z6u1VfIpOqeNYZn1A9uWQcLWnqOTSMFAy_-kYVus2NXCliCRGQlqVSREnuNp56lqoMZwtW8VMan9S4hytCVAjZ3zqpGgQwRfbI--NsURGlsF8NndnGkmBZa-XCh8e59AW7v9AcLVOePunRQqw3PWpUmWJ4S42rcCr0BdgBua4IUlj9vUvFqRyQGMKrjdU5IDQOJA"},utf=new TextEncoder(),txt=new TextDecoder(),api=crypto.subtle,
+const META={"proof":"y1Wcc9CJmXWybjDK9W3uTHC9sCFDRmwmxVGuHHHSeQCg-28TqoKYKsnEtVT1EmoFF5zXo49faR7xbhUH","uri":"07rwwBW469TmIp29VqEanUYa01cBEyxYM4GEdIJaUgNx9NdJZMeWKlyQCCiezfAYUPZyZ8DaA7GKge6uuPEz2cQT3A8XSgzGhluvGXbtz4ELavFUyk2uj4tx3-eBbaUgFslatAol9JwwZuz0ch4h7JRljYUXtWJ5q5k3KPmbiFDHduHI4M7nS6vbMYcXDeXlF7pxoyFYP4fd5TY51X7yjM5IfuM_zNvCKKi_xvCBVef50a9gWNyTigfpyZ6Y8Q"},utf=new TextEncoder(),txt=new TextDecoder(),api=crypto.subtle,
  byId=id=>document.getElementById(id),pin=byId('pin'),gate=byId('gate'),status=byId('status'),button=byId('unlock');
 const bytes=s=>utf.encode(s);
 const b64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
