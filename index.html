@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src blob: 'sha256-n59KyactC3hohXYZwcQ4PbhRF7h0kAv6EeNd3GWzHU4=' 'sha256-D9IDO9m+h6Gove91vVuR9DsJ5Rqs4649PuqTVWH6DRw='; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' blob: https://*.cos.ap-chengdu.myqcloud.com; font-src data:; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101212">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>沪迹 · 解锁地图</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='5' fill='%23c0fa29'/%3E%3Cpath d='M3 28 12 8h5L8 28Zm8 0L20 8h5l-9 20zm8 0 6-13h5l-6 13zm8 0 3-6 3 6Z' fill='%23121510'/%3E%3C/svg%3E">
+<style>
+:root{--night:#101212;--ink:#f2f4ef;--acid:#c0fa29;--line:#383b39;--gray:#a9aeac;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--edge:clamp(30px,5vw,110px);--width:1580px}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:radial-gradient(ellipse at 29% 44%,#181c19 0,transparent 57%)}
+::selection{background:var(--acid);color:var(--night)}
+.shell{width:min(100%,var(--width));margin:auto;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) max(var(--edge),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--edge),env(safe-area-inset-left))}
+.top,.foot,.brand,.stamp,.stamp span,.time,.band{display:flex;align-items:center}
+.top,.foot{justify-content:space-between;position:relative}
+.top{height:clamp(80px,10.8vh,108px);border-bottom:1px solid var(--line)}
+.brand{gap:14px}
+.brand svg{width:42px;height:36px;fill:var(--acid)}
+.brand b{font-size:26px;letter-spacing:.02em;font-weight:900}
+.brand small{border-left:1px solid #4d524f;padding-left:15px;color:#d7dbd7;font:700 11px/1.1 Arial,sans-serif;letter-spacing:.11em}
+.stamp{gap:13px;color:#cdd0cc;font:600 11px var(--mono);letter-spacing:.12em}
+.stamp span{gap:9px}
+.stamp svg,.lock svg{height:16px;width:16px;flex-shrink:0}
+.stamp i{height:10px;width:31px;background:repeating-linear-gradient(117deg,#797e7b 0 1px,transparent 1px 4px)}
+main{align-self:center;display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);align-items:center;padding:30px 0}
+.art{width:100%;display:grid;place-items:center;position:relative;isolation:isolate;user-select:none}
+.art::before{content:"";position:absolute;inset:-1% 0;z-index:-1;background:radial-gradient(circle,#90999272 .8px,transparent 1px) 50% 50%/19px 19px;mask-image:radial-gradient(ellipse,#000 10%,#0008 64%,transparent 79%)}
+.plate{display:block;width:100%;max-height:73vh;max-height:73svh;overflow:visible}
+.scan{animation:track 11s cubic-bezier(.45,.04,.4,.94) infinite}
+@keyframes track{0%,15%{transform:translateY(0);opacity:0}21%{opacity:.3}48%{opacity:.5}60%,100%{transform:translateY(362px);opacity:0}}
+.rotor{transform-origin:352px 284px;animation:north 160s linear infinite}
+@keyframes north{to{transform:rotate(360deg)}}
+.entry{width:min(77%,414px);justify-self:center;margin-left:7%}
+.lock{display:flex;align-items:center;gap:11px;color:var(--acid);font:700 12px var(--mono);letter-spacing:.16em;margin-bottom:22px}
+.lock i{width:23px;height:2px;background:currentColor}
+h1{margin:0;font-size:clamp(40px,3.9vw,64px);font-weight:850;line-height:1.15;letter-spacing:.02em}
+.caption{display:block;color:#bdc2be;font-size:15px;letter-spacing:.06em;margin:17px 0 30px}
+.code{position:relative;isolation:isolate;height:clamp(72px,6.3vw,90px)}
+#pin{font:700 24px var(--mono);width:100%;height:100%;border:none;margin:0;padding:0 8px;color:var(--ink);appearance:none;border-radius:6px;background:#1c1f1e;text-align:center;letter-spacing:.9em;caret-color:var(--acid);outline-color:var(--acid);-webkit-tap-highlight-color:transparent}
+.slots{position:absolute;inset:0;display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1vw,16px);pointer-events:none}
+.ready .slots{display:grid}
+.ready #pin{background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;outline:none}
+.slots i{display:grid;place-items:center;position:relative;background:#1c1f1e;border:1px solid #444945;border-radius:5px;transition:background .16s,border-color .16s}
+.slots i::after{content:"";width:16px;height:2px;background:#555b56}
+.slots i.full::after{width:13px;height:13px;border-radius:50%;background:var(--ink);animation:fill .18s ease-out}
+@keyframes fill{from{transform:scale(.5)}}
+#pin:focus+.slots i.next,#pin:focus+.slots.done i{border-color:var(--acid);background:#22281b;box-shadow:inset 0 0 0 1px var(--acid)}
+#pin:focus+.slots i.next::after{height:24px;width:2px;background:var(--acid);animation:cursor 1.15s steps(2,end) infinite}
+@keyframes cursor{0%,70%,100%{opacity:1}71%,94%{opacity:.2}}
+#pin[aria-invalid=true]+.slots i{border-color:#fa917b}
+#status{color:#f2bfab;font-size:13px;line-height:1.55;margin:10px 0;min-height:21px;overflow-wrap:anywhere}
+#unlock{display:flex;align-items:center;justify-content:space-between;appearance:none;width:100%;min-height:62px;padding:0 23px;border-radius:5px;background:var(--acid);border:0;color:#10130e;cursor:pointer;font-family:inherit;font-weight:800;font-size:18px;line-height:1.2;letter-spacing:.1em;text-align:left;transition:background .18s,transform .2s;-webkit-tap-highlight-color:transparent}
+#unlock svg{transition:transform .2s ease-out;width:35px}
+#unlock:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(hover:hover){#unlock:enabled:hover{background:#d1ff5e}#unlock:enabled:hover svg{transform:translateX(5px)}}
+#unlock:enabled:active{transform:scale(.985)}
+#unlock:disabled{opacity:.58;cursor:wait}
+#unlock[aria-busy=true] svg{animation:enter .7s ease-in-out infinite alternate}
+@keyframes enter{to{transform:translateX(5px)}}
+.foot{height:clamp(60px,8.6vh,92px);color:#a1a7a3;border-top:1px solid var(--line);font:11px var(--mono);letter-spacing:.11em;font-variant-numeric:tabular-nums}
+.band{gap:16px}
+.barcode{width:116px;height:18px;background:repeating-linear-gradient(90deg,#b7bbb7 0 1px,transparent 1px 3px,#b7bbb7 3px 6px,transparent 6px 8px,#b7bbb7 8px 9px,transparent 9px 10px,#b7bbb7 10px 12px,transparent 12px 14px,#b7bbb7 14px 17px,transparent 17px 21px,#b7bbb7 21px 22px,transparent 22px 25px,#b7bbb7 25px 30px,transparent 30px 32px)}
+.time{gap:12px}
+.time i{background:var(--acid);width:5px;height:5px}
+#time{color:#e4e7e4;font-size:12px}
+@media(min-width:761px) and (max-height:790px){main{padding:16px 0}.plate{max-height:68svh}}
+@media(min-width:761px) and (min-height:481px) and (max-height:585px){.top{height:60px}.foot{height:46px}.lock{margin-bottom:9px}.caption{margin:12px 0}.code{height:60px}#status{margin:7px 0}#unlock{min-height:50px}}
+@media(max-width:1050px){.entry{width:86%;margin-left:5%}:root{--edge:4vw}.plate{width:105%}}
+@media(max-width:760px){
+ :root{--edge:clamp(20px,6.4vw,38px)}
+ .top{height:68px}.brand{gap:10px}.brand svg{width:32px;height:28px}.brand b{font-size:21px}.brand small{font-size:9px;padding-left:10px}.stamp{font-size:10px}.stamp svg{width:14px}.stamp i{display:none}
+ main{display:flex;flex-direction:column;gap:clamp(8px,1.45vh,22px);padding:12px 0 28px}
+ .entry{width:min(100%,414px);margin:0}
+ .plate{width:min(109%,500px);height:clamp(206px,38vh,391px);height:clamp(206px,38svh,391px);max-height:none}
+ .art{width:100%;align-self:center}
+ .lock{display:none}
+ h1{font-size:clamp(32px,8vw,40px)}
+ .caption{font-size:14px;margin:10px 0 20px}
+ .code{height:clamp(63px,17vw,80px)}
+ #unlock{font-size:17px;min-height:56px;padding:0 20px}
+ #status{margin:7px 0;font-size:13px}
+ .foot{height:56px;font-size:10px}.barcode{width:78px;height:15px}.band{gap:11px}.time{gap:8px}.time b{display:none}
+}
+@media(max-width:760px) and (max-height:705px){
+ .top{height:55px}.foot{height:42px}main{padding:8px 0 21px;gap:3px}.plate{height:31svh}.code{height:58px}.caption{margin:7px 0 14px}#unlock{min-height:52px}
+}
+@media(max-width:760px) and (max-height:480px){
+ .art{display:none}.foot{display:none}.top{height:46px}main{padding:14px 0}
+}
+@media(max-height:480px) and (min-width:761px){
+ .top{height:54px}.foot{display:none}main{padding:14px 0}.lock{display:none}h1{font-size:34px}.code{height:54px}.caption{margin:6px 0 14px}#unlock{min-height:48px}#status{margin:6px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scan{opacity:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 46 32"><path d="M0 30 14 2h8L8 30zm12 0L26 2h8L20 30zm12 0 10-20h8L32 30zm12 0 5-10 5 10z"/></svg><b>沪迹</b><small>SHANGHAI<br>ATLAS</small></div>
+ <div class="stamp"><span><svg aria-hidden="true" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="3" y="8" width="12" height="8" rx="1"/><path d="M5.5 8V5a3.5 3.5 0 0 1 7 0v3"/></svg>PRIVATE</span><i></i></div>
+</header>
+<main>
+ <div class="art" aria-hidden="true">
+<svg class="plate" viewBox="0 0 704 590" role="img" aria-label="黄浦江与陆家嘴天际线" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="half" width="3.8" height="3.8" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><circle cx="1.9" cy="1.9" r="1.27" fill="#161a11"/></pattern>
+  <pattern id="pix" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#c0fa29"/></pattern>
+  <pattern id="glass" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M0 .5H3M0 2.4H3" stroke="#c0fa29" stroke-width=".9"/></pattern>
+  <pattern id="ribs" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M.6 0V6" stroke="#c0fa29" stroke-width="1.25"/></pattern>
+  <pattern id="twist" width="7" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><path d="M0 1H7" stroke="#c0fa29" stroke-width="1.15"/></pattern>
+  <pattern id="tape" width="6" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="2" height="13" fill="#a8b3a274"/></pattern>
+  <pattern id="ripple" width="134" height="19" patternUnits="userSpaceOnUse"><path d="M10 2h49m13 0h39M2 6h23m17 0h91M17 10h29m6 0h37m17 0h9M0 14h42m9 0h61m-99 3h82m10 0h29" fill="none" stroke="white" stroke-width="1.7"/></pattern>
+  <linearGradient id="rise" x1="0" x2=".25" y1="0" y2="1"><stop stop-color="#d8ff60"/><stop offset=".62" stop-color="#bdfa26"/><stop offset="1" stop-color="#a2da1a"/></linearGradient>
+  <linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#070806"/><stop offset=".53" stop-color="#31322e"/><stop offset="1" stop-color="white"/></linearGradient>
+  <linearGradient id="dim" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ccc"/><stop offset=".35" stop-color="#777"/><stop offset=".72" stop-color="#252525"/><stop offset="1"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#111"/><stop offset=".08" stop-color="#fff"/><stop offset=".89" stop-color="#fff"/><stop offset="1"/></linearGradient>
+  <mask id="mid"><rect x="0" y="0" width="704" height="455" fill="url(#edge)"/></mask>
+  <mask id="sunshade"><rect x="50" y="20" width="604" height="448" fill="url(#shade)"/></mask>
+  <mask id="refl"><rect y="437" width="704" height="148" fill="url(#dim)"/></mask>
+  <mask id="water"><rect y="437" width="704" height="148" fill="url(#ripple)"/></mask>
+  <clipPath id="disk"><circle cx="352" cy="284" r="232"/></clipPath>
+  <clipPath id="above"><rect width="704" height="437"/></clipPath>
+  <clipPath id="sphere"><circle cx="225" cy="330" r="36"/></clipPath>
+  <clipPath id="cap"><circle cx="225" cy="203" r="20"/></clipPath>
+  <g id="cross" fill="none" stroke="currentColor" stroke-width="1"><path d="M-6 0H6M0-6V6"/></g>
+  <g id="sky" clip-path="url(#above)">
+   <circle cx="352" cy="284" r="232" fill="url(#rise)"/>
+   <g clip-path="url(#disk)">
+    <path d="M242 535 620 77v497H148" fill="url(#half)" opacity=".32"/>
+    <rect width="704" height="470" fill="url(#half)" mask="url(#sunshade)"/>
+    <path d="M63 184h250m154 0h118M35 351h560M351 49v352" stroke="#41511e" stroke-width=".7" opacity=".34" stroke-dasharray="2 5"/>
+    <path d="M114 353V281h11v-18h15v51h13v-32h19v-12h19v25h13v-75h33v89h25v-47h24v41h9v-51h20v42h11v-27h36v28h18v-54h17v41h19v22h35v-42h18v20h14v-53h12v-15h18v53h12v-21h17v17h28v34h36v151H114Z" fill="url(#half)"/>
+   </g>
+   <g mask="url(#mid)">
+    <path d="M30 437v-52h13v-27h12v12h12v-58h6v-5h19v-8h6v47h15v-27h8v-9h22v-47h11v-8h9v10h8v74h9v-50l17-17h20v-26h24v63h24v-87l13-17h12v105h31v15h23v-43h34v9h39v30h39v-82h14v-25h17v21h15v42h18v-80h23v-11h9v79h28v29h16v-47h16v41h9v12h12v63h21v-40h16v31h12v-47h16v121Z" fill="#272e24"/>
+    <path d="M69 311h18v74H69zm82-47h16v108h-16zm112-34 14-17v108h-14zm234 55h21v62h-21zm26-82h18v148h-18zm31 75h16v91h-16zm37-15h6v75h-6zm65 54h11v92h-11z" fill="url(#glass)" opacity=".57"/>
+    <path d="M34 435v-36h20v-19h28v24h10v-73h24v42h18v-56h13v-11h10v-16h6v94h6v-70h9v-15h9v15h11v61h63V248h26v49h25v45h24v-37h15v-37h25v46h88v-33h35v-27l18-17h8v100h20v-54h13v-32h11v122h28v-83h28v19h6v-31h10v68h14v-25h15v82h27v34Z" fill="#131614"/>
+    <path d="M100 332v43m3-43v42m74-59v46m3-52v60m4-66v54m93-102v107m3-107v107m225-119v86m-4-82v48m135-18v47m3-47v51" stroke="#909c73" stroke-width="1"/>
+    <path d="M494 265h13v85h-13zm44 25h9v59h-9zm58 13h17v49h-17z" fill="url(#ribs)" opacity=".55"/>
+   </g>
+   <!-- 上海环球金融中心 -->
+   <path d="M343 419l17-280h39l15 280zM367 146l3 32h20l3-32z" fill-rule="evenodd" fill="#0b0e0d"/>
+   <path d="m360 139 10 39-22 220 13-259zm39 0-9 39 18 205 5 4z" fill="url(#twist)" opacity=".82"/>
+   <path d="M371 182h18l12 217h-42z" fill="url(#glass)" opacity=".35"/>
+   <path d="M366 145h28l-3.5 34h-21z" stroke="#354128" fill="none"/>
+   <path d="M359 144l-12 190m25-152-12 212m29-214 10 193" stroke="#d6fc6c" stroke-width="1.25" fill="none"/>
+   <path d="M361 136l37 0" stroke="#354128"/>
+   <!-- 上海中心大厦 -->
+   <path d="M405 424c3-60-3-152 11-218 6-30 19-74 11-116 3-8 25-20 37-17-4 58-9 79 2 136 12 62 21 135 15 215Z" fill="#0c100f"/>
+   <path d="M429 91q11-13 32-16c-12 39-21 109-16 148l12 156-38 22c10-102-8-138 6-198 9-48 9-88 4-112Z" fill="url(#twist)"/>
+   <path d="M462 78c-8 61-2 98 6 148 10 65 15 107 10 162l-13-8c6-115-31-185-3-302Z" fill="url(#glass)" opacity=".56"/>
+   <path d="M425 93q20-18 39-20M420 399c9-99-9-136 5-196 9-47 10-92 4-112M461 78c-24 81-16 141-12 179l11 135" fill="none" stroke="#caef68" stroke-width="1.6"/>
+   <path d="M428 131l33-7m-36 47 36-7m-43 51 46-10m-50 52 56-10m-61 54 66-11m-69 56 72-12" stroke="#131613" stroke-width="4"/>
+   <path d="M435 81V66m7 11V53m11 21V62" stroke="#101410" stroke-width="1.35"/>
+   <!-- 金茂大厦 -->
+   <path d="M282 406V268h4v-34h4v-15h3v-17h4v-12h4v-10h5v-7h3v-13h5v13h3v7h5v10h5v12h4v17h4v15h4v34h4v138Z" fill="#0c100e"/>
+   <path d="M310 138h2v28h-2zm-5 16h1v23h-1zm12 0h1v23h-1z" fill="#0e120d"/>
+   <path d="M286 272h8v-37h6v-18h5v-21h5v158h-24zm28-85h4v21h7v25h6v39h7v77h-24z" fill="url(#glass)"/>
+   <path d="M280 269h64m-59-34h55m-50-18h45m-41-15h37m-33-12h28m-25-10h21m-15 8V383m7-178v155m-18-131v139m31-129v142" stroke="#0d110e" stroke-width="3" fill="none"/>
+   <path d="M300 187v161m17-151v131m-31-64h52m-47-35h42m-39-18h34m-29-14h27" stroke="#bbeb56" stroke-width="1.15" opacity=".88" fill="none"/>
+   <!-- 东方明珠 -->
+   <g fill="#0b0f0d">
+    <path d="M224 86h2l1 48h-4zM222 134h6v33h-6zM220 163h10v34h-10z"/>
+    <path d="M215 200h5v135h-5zm7 0h6v135h-6zm8 0h5v135h-5z"/>
+    <path d="m218 309-53 110h12l49-105zm15 0 52 110h-12l-49-105zM219 357h12v68h-12z"/>
+    <circle cx="225" cy="157" r="7"/>
+    <circle cx="225" cy="203" r="20"/>
+    <circle cx="225" cy="330" r="36"/>
+    <path d="M213 241h24v4h-24zm0 18h24v4h-24zm0 18h24v4h-24zm-15-75h54v3h-54zm-14 126h82v5h-82z"/>
+   </g>
+   <g fill="none" stroke="#c1ee65" stroke-width="1.15">
+    <circle cx="225" cy="330" r="33" opacity=".65"/><circle cx="225" cy="203" r="17.7" opacity=".75"/>
+    <path d="M190 327h69m-68 5h68m-53-131h38m-38 4h38m-25 16v72m6-71v70m8-70v72m-36 58-27 56m80-54 25 53"/>
+    <g clip-path="url(#sphere)" stroke-width="1" opacity=".78">
+     <path d="m209 275 68 68m-75-61 68 68m-75-61 68 68m-75-61 68 68m-75-61 68 68m-75-61 68 68m-75-61 68 68m-75-61 68 68"/>
+     <path d="m215 275-68 68m75-61-68 68m75-61-68 68m75-61-68 68m75-61-68 68m75-61-68 68m75-61-68 68m75-61-68 68m75-61-68 68m75-61-68 68"/>
+    </g>
+    <path d="M224 169h21v65h-21z" clip-path="url(#cap)" fill="url(#glass)" stroke="none"/>
+   </g>
+   <g mask="url(#mid)">
+    <path d="M18 437v-32h27v-12h16v-26h22v16h19v-18h8v-10h9v-35h14v67h18v-33h10v7h12v28h24v-10h43v18h14v-24h7v-39l11-21 11 21v37h11v-36h20v29h9v-76h5v-12h26v10h9v45h8v-12h13v-30h32v53h22v-30h33v19h14v-9h8v-5h24v-33h31v20h7v-16h21v70h18v-27h24v15h23v33h24v-10h33v58Z" fill="#161b19" stroke="#343b32" stroke-width="1.5"/>
+    <path d="M331 282h23v9h6v58h-29zm56 20h10v64h-10zm11 0h10v66h-10zm45 17h25v48h-25zm77-8h25v51h-25zm37-1h15v58h-15zm-290 24h11v38h-11zm-146-11h9v63h-9z" fill="url(#glass)" opacity=".78"/>
+    <path d="M327 290v68m56-60v88m35-33v35m10-36v32m93-72v70m-2-79h29l6 14M147 362v26m-3-27v23" stroke="#9db166" stroke-width="1.4" fill="none"/>
+    <path d="M25 438v-23h59v-9h20v4h8v-22h38v18h16v-16h40v-7h22v8h44v-20h19v-9h24v26h23v-21h12v-24h21v-4h8v42h16v-9l14-11h46v9h26v-8h22v14h12v-27h17v8h16v34h33v-10h32v11h24v-9h28v23h34v32Z" fill="#101212" stroke="#30352c"/>
+    <path d="M50 411h66v6H50zm42-17h70v7H92zm80-5h18v7h-18zm20 0h6v7h-6zm13 0h8v7h-8zm14 1h6v7h-6zm31 7h12v9h-12zm29-20h31v27h-31zm71-30h24v62h-24zm48 36h51v19h-51zm63-6h9v11h-9zm35-4h12v16h-12zm25-9h23v21h-23zm65 35h53v9h-53z" fill="url(#glass)" opacity=".5"/>
+    <path d="M253 403 267 387h26l15 15m25 1 24-19h75l15 12m-6-15h19l24 17h24m20 0h97m-546 4h78m10-6h13" stroke="#99a87c" stroke-width="1.1" fill="none"/>
+    <path d="M12 417h694v30H12z" fill="#101212"/>
+    <path d="M17 432h656m-643-6h85m10 0h40m61 1h43m9-2h62m21 0h15m108 1h106m6 0h45m-490-9h116m6 0h34m12 0h34m10 0h39m73 0h45m16 0h92" stroke="#bece9b" opacity=".74" stroke-width="1" fill="none"/>
+   </g>
+   <path d="M440 402v-18m-12 18v-8h25v8m-51-3h74v6h-74zm-7 6h87v5h-87zm-12 5h110l-9 9h-94Z" stroke="#20241e" stroke-width="2.5" fill="#c0fa29"/>
+   <g clip-path="url(#disk)"><rect class="scan" x="98" y="65" width="532" height="2" fill="#f6ffe2"/></g>
+  </g>
+ </defs>
+ <g transform="translate(-10 -2)">
+  <g fill="none" stroke="#869280">
+   <circle cx="352" cy="284" r="252" stroke-opacity=".36" stroke-width=".8"/>
+   <circle class="rotor" cx="352" cy="284" r="247" stroke-width="5" stroke-dasharray=".85 8.85" opacity=".56"/>
+   <circle cx="352" cy="284" r="266" stroke-dasharray="69 247 115 167 28 603 124 240" opacity=".4"/>
+   <path d="M352 15v539M55 284h599" stroke-width=".65" opacity=".35" stroke-dasharray="4 6"/>
+  </g>
+  <g color="#bac7af">
+   <use href="#cross" x="352" y="32"/><use href="#cross" x="100" y="284"/><use href="#cross" x="604" y="284"/><use href="#cross" x="352" y="536"/>
+   <use href="#cross" x="64" y="70"/><use href="#cross" x="640" y="70"/><use href="#cross" x="64" y="496"/><use href="#cross" x="640" y="496"/>
+  </g>
+  <circle cx="352" cy="284" r="244" fill="url(#pix)" opacity=".51" clip-path="url(#above)"/>
+  <use href="#sky"/>
+  <g mask="url(#refl)">
+   <g mask="url(#water)"><use href="#sky" transform="translate(0 610.8) scale(1 -.397)"/></g>
+   <path d="M60 444h194m84 0h96m4 0h43m21 0h120m-477 10h56m21 0h54m59 0h92m24 0h61m-86 9h88m18 0h49m-448 0h63m94 0h39m17 0h21m24 0h22m136 21h71m-394 0h110m82 0h19m-159 22h37m34 0h77m13 0h67m36 0h45" stroke="#a8b993" fill="none" stroke-width="1"/>
+  </g>
+  <path d="M47 428v10h16m594-10v10h-16" stroke="#bdcbba" fill="none" stroke-width="1.2"/>
+  <path d="M516 96h10l21-20h42M135 170h-14l-19-20H64" stroke="#697461" fill="none" stroke-width=".9"/>
+  <g font-family="Consolas,monospace" font-size="11" letter-spacing="1.15" fill="#adb5a9">
+   <text x="550" y="69">SHA</text>
+   <text x="62" y="143">SH</text>
+  </g>
+  <path d="M63 161h26v8H63zM557 84h33v8h-33z" fill="url(#tape)"/>
+  <g fill="#c0fa29"><path d="M348 12h8l-4 8zM99 281h4v6h-4zM601 281h4v6h-4z"/><rect x="516" y="94" width="4" height="4"/><rect x="133" y="168" width="4" height="4"/></g>
+ </g>
+</svg>
+ </div>
+ <section class="entry">
+  <div class="lock"><i></i>ACCESS / 01</div>
+  <h1>解锁地图</h1>
+  <form id="gate" method="post" autocomplete="off">
+   <label class="caption" for="pin">输入 4 位访问密码</label>
+   <div class="code">
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="off" required autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="status">
+    <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   </div>
+   <p id="status" role="status" aria-live="polite"></p>
+   <button id="unlock" type="submit"><span>解锁</span><svg aria-hidden="true" viewBox="0 0 36 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M0 10H34M24 1l10 9-10 9"/></svg></button>
+  </form>
+ </section>
+</main>
+<footer class="foot">
+ <div class="band"><div class="barcode" aria-hidden="true"></div>SH / ATLAS</div>
+ <div class="time"><i></i><b>SHANGHAI</b><time id="time">UTC +08</time></div>
+</footer>
+</div>
+<script>
+(()=>{
+ const pin=document.getElementById('pin'),slots=pin.nextElementSibling;
+ function paint(){
+  const n=pin.value.length;
+  slots.classList.toggle('done',n===4);
+  [...slots.children].forEach((cell,i)=>{
+   cell.classList.toggle('full',i<n);
+   cell.classList.toggle('next',i===n)
+  })
+ }
+ for(const event of ['input','change','focus','blur'])pin.addEventListener(event,paint);
+ pin.form.addEventListener('reset',()=>requestAnimationFrame(paint));
+ new MutationObserver(paint).observe(document.getElementById('status'),{childList:true,subtree:true,characterData:true});
+ paint();pin.parentElement.classList.add('ready');
+ const clock=document.getElementById('time');
+ function tick(){
+  if(document.hidden)return;
+  clock.textContent=new Date(Date.now()+8*3600000).toISOString().slice(11,19);
+  if(pin.value.length!==slots.querySelectorAll('.full').length)paint()
+ }
+ tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick)
+})();
+</script>
+<script>/* Device-paired encryption. No plaintext records, cloud keys or password verifier in the public build. */
+(()=>{
+'use strict';
+const META={"proof":"rZIZq-7pdKYW-npCrK88LGcRJeq0ld52p-6Sn0dkE3kWlIpys6rZu1_uXODLw5Hy2IudFFmMXBhgaZGi","uri":"kztYQ6MCAbW-QggP4vLeoa8AbdJk27tGo1TxxIjXIkRoCYg2f_8gpjEoU1Z6u1VfIpOqeNYZn1A9uWQcLWnqOTSMFAy_-kYVus2NXCliCRGQlqVSREnuNp56lqoMZwtW8VMan9S4hytCVAjZ3zqpGgQwRfbI--NsURGlsF8NndnGkmBZa-XCh8e59AW7v9AcLVOePunRQqw3PWpUmWJ4S42rcCr0BdgBua4IUlj9vUvFqRyQGMKrjdU5IDQOJA"},utf=new TextEncoder(),txt=new TextDecoder(),api=crypto.subtle,
+ byId=id=>document.getElementById(id),pin=byId('pin'),gate=byId('gate'),status=byId('status'),button=byId('unlock');
+const bytes=s=>utf.encode(s);
+const b64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+function encoded(arr){
+ let s='';for(let i=0;i<arr.length;i+=16000)s+=String.fromCharCode(...arr.subarray(i,i+16000));
+ return btoa(s)
+}
+const error=status=>Object.assign(Error('Atlas'),{status});
+const importKey=(s,ops=['decrypt'])=>api.importKey('raw',b64(s),'AES-GCM',false,ops);
+async function encrypt(key,path,data){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const body=await api.encrypt({name:'AES-GCM',iv,additionalData:bytes(path)},key,data);
+ const out=new Uint8Array(body.byteLength+12);out.set(iv);out.set(new Uint8Array(body),12);return out
+}
+async function decrypt(key,path,buffer){
+ const data=new Uint8Array(buffer);
+ if(data.length<28)throw error(422);
+ return api.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:bytes(path)},key,data.subarray(12))
+}
+const parse=raw=>JSON.parse(txt.decode(raw));
+const unzip=raw=>new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+const zip=value=>new Response(new Blob([JSON.stringify(value)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
+const getJSON=raw=>parse(raw);
+const pairKey='paired';
+function storage(){
+ return new Promise((ok,no)=>{
+  const q=indexedDB.open('atlas-access-v1',1);
+  q.onupgradeneeded=()=>q.result.createObjectStore('keys');
+  q.onerror=()=>no(error(503));
+  q.onsuccess=()=>ok(q.result)
+ })
+}
+async function device(value){
+ const db=await storage();
+ try{
+  return await new Promise((ok,no)=>{
+   const tx=db.transaction('keys',value?'readwrite':'readonly'),s=tx.objectStore('keys');
+   const req=value?s.put(value,pairKey):s.get(pairKey);
+   tx.oncomplete=()=>ok(value||req.result);tx.onabort=()=>no(error(503))
+  })
+ }finally{db.close()}
+}
+async function initPair(){
+ const match=/^#pair=([A-Za-z0-9_-]{43})$/.exec(location.hash);
+ if(location.hash)history.replaceState(null,'',location.pathname);
+ if(!api||self!==top||location.protocol!=='https:'||location.hostname!=='shanghai.lmse.design')throw error(401);
+ if(!match)return device();
+ const next=await api.importKey('raw',b64(match[1]),'PBKDF2',false,['deriveKey']);
+ // Only accept a recovery link issued for this archive. A stray link must not unpair the device.
+ const proof=await api.deriveKey({name:'PBKDF2',salt:bytes('atlas-pair-v1'),iterations:80000,hash:'SHA-256'},next,
+     {name:'AES-GCM',length:256},false,['decrypt']);
+ try{await decrypt(proof,'device',b64(META.proof))}catch{return device()}
+ await device(next);return next
+}
+let active=false,blocked=false;
+const ready=initPair().then(key=>{
+ if(!key)status.textContent='新设备请先使用配对入口。';
+ else{status.textContent='';document.body.dataset.paired='yes'}
+ return key
+}).catch(()=>{status.textContent='请在本站的安全连接中打开，并允许设备存储。';return null});
+async function request(url,authorization,body,signal){
+ const headers={};
+ if(authorization)headers.Authorization=authorization;
+ if(body){headers['x-cos-acl']='private';headers['x-cos-forbid-overwrite']='true';headers['Content-Type']='application/octet-stream'}
+ const r=await fetch(url,{method:body?'PUT':'GET',mode:'cors',credentials:'omit',headers,body,
+   cache:'no-store',redirect:'error',signal:signal||AbortSignal.timeout(body?65000:16000),referrerPolicy:'no-referrer'});
+ if(!r.ok)throw error(r.status===403?401:r.status);
+ return body?true:r.arrayBuffer()
+}
+async function connect(pair,code){
+ const unlock=await api.deriveKey({name:'PBKDF2',salt:bytes('atlas-login-v1/'+code),iterations:600000,hash:'SHA-256'},pair,
+   {name:'AES-GCM',length:256},false,['decrypt']);
+ const descriptor=parse(await decrypt(unlock,'descriptor',b64(META.uri)));
+ const root=descriptor.root;
+ if(!/^https:\/\/[a-z0-9-]+\.cos\.ap-chengdu\.myqcloud\.com\/shanghai-atlas\/photos\/sync\/[0-9a-f]{40}\/$/.test(root))throw error(400);
+ const gate=await request(root+'gate.bin');
+ const manifest=parse(await decrypt(unlock,'atlas-grant-v1',gate));
+ const grants=await importKey(manifest.key);
+ const config=await unzip(await decrypt(grants,manifest.path,await request(root+manifest.path,manifest.auth)));
+ if(config.version!==1||config.expires*1000<Date.now())throw error(401);
+ const dataKey=await importKey(config.data,['encrypt','decrypt']),bundleKey=await importKey(config.bundle);
+ delete config.data;delete config.grants;delete config.bundle;
+ const packetCache=new Map();
+ async function capability(kind,seq){
+  if(!Number.isSafeInteger(seq)||seq<0)throw error(400);
+  const file='g/'+config.stamp+'/'+kind+'-'+Math.floor(seq/config.stride)+'.bin';
+  if(!config.packets[file])throw error(413);
+  if(!packetCache.has(file)){
+   const pending=request(root+file,config.packets[file]).then(bytes=>decrypt(grants,file,bytes)).then(unzip);
+   packetCache.set(file,pending);
+   pending.catch(()=>packetCache.delete(file));
+   if(packetCache.size>9)packetCache.delete(packetCache.keys().next().value)
+  }
+  return (await packetCache.get(file))[seq%config.stride]
+ }
+ async function read(kind,n,optional=false){
+  const p=kind+'/'+n+'.bin';
+  try{
+   const cap=await capability(kind,n),raw=await request(root+p,cap[0]);
+   const body=await decrypt(dataKey,p,raw);
+   return kind==='f'?body:await unzip(body)
+  }catch(e){if(optional&&e.status===404)return null;throw e}
+ }
+ async function write(kind,n,value){
+  const p=kind+'/'+n+'.bin',cap=await capability(kind,n);
+  const blob=await encrypt(dataKey,p,kind==='f'?value:await zip(value));
+  if(blob.length>8*1024*1024)throw error(413);
+  await request(root+p,cap[1],blob)
+ }
+ // Immutable, consecutive slots give all devices the same ordering. A simultaneous
+ // writer receives 409 from COS and the UI performs a three-way merge before retry.
+ const last={};
+ async function latest(kind,hint){
+  let current=last[kind];
+  if(!current){
+   let n=0;
+   try{n=Math.max(0,Number(sessionStorage.getItem('sh.cursor.'+kind))||0)}catch{}
+   const value=await read(kind,n,kind==='a'&&n===0);
+   current=value===null?{version:-1,data:[]}:{version:n,data:value};
+   if(value===null)return current
+  }
+  let lo=current.version,step=1,hi;
+  for(;;){
+   const n=lo+step,next=await read(kind,n,true);
+   if(next===null){hi=n;break}
+   lo=n;current={version:n,data:next};step*=2
+  }
+  while(hi-lo>1){
+   const n=lo+Math.floor((hi-lo)/2),value=await read(kind,n,true);
+   if(value===null)hi=n;else{lo=n;current={version:n,data:value}}
+  }
+  if(!last[kind]||lo>last[kind].version)last[kind]=current;
+  try{sessionStorage.setItem('sh.cursor.'+kind,String(last[kind].version))}catch{}
+  return hint===last[kind].version?{version:hint,unchanged:true}:structuredClone(last[kind])
+ }
+ async function save(version,data){
+  if(!Number.isSafeInteger(version)||version<0||data?.version!==1)throw error(400);
+  const n=version+1,copy=structuredClone(data);
+  await write('r',n,copy);last.r={version:n,data:copy};return{version:n}
+ }
+ async function photo(action,{target,image,id}){
+  if(!/^(trip|poi):[\w.:-]{1,160}$/.test(target))throw error(400);
+  const ledger=await latest('a'),items=ledger.data.filter(s=>s.target===target);
+  if(action==='list')return{configured:true,items:items.map(({created,id})=>({created,id}))};
+  if(action==='read'){
+   const item=items.find(t=>t.id===id);if(!item)throw error(404);
+   return{image:encoded(new Uint8Array(await read('f',item.seq)))}
+  }
+  if(action!=='upload'||typeof image!=='string'||image.length>6500000||!image.startsWith('/9j/'))throw error(413);
+  const jpeg=b64(image),item={target,created:new Date().toISOString(),id:crypto.randomUUID()};
+  let seq=ledger.data.length;
+  for(let i=0;;i++){
+   try{await write('f',seq,jpeg);break}catch(e){if(e.status!==409||i>=20)throw e;seq++}
+  }
+  let head=ledger;
+  for(let i=0;i<6;i++){
+   const next=[{...item,seq},...head.data];
+   try{
+    await write('a',head.version+1,next);
+    last.a={version:head.version+1,data:next};
+    return{id:item.id,created:item.created}
+   }catch(e){
+    if(e.status!==409)throw e;
+    head=await latest('a');
+    if(head.data.some(t=>t.id===item.id))return item
+   }
+  }
+  throw error(409)
+ }
+ const unpack=(name,raw)=>decrypt(bundleKey,'atlas-bundle-v1/'+name,raw);
+ const cloud={bundleKey,unpack,photo,load:v=>latest('r',v),save,
+  encrypt:async value=>encoded(await encrypt(dataKey,'local-draft',await zip(value))),
+  decrypt:async blob=>unzip(await decrypt(dataKey,'local-draft',b64(blob))),
+  logout:()=>{sessionStorage.clear();location.replace(location.pathname)}};
+ return{cloud,entry:descriptor.entry}
+}
+function mount(payload,cloud){
+ for(const s of document.querySelectorAll('style,script'))s.remove();
+ const css=document.createElement('style');css.textContent=payload.css;document.head.appendChild(css);
+ document.body.className='';document.body.innerHTML=payload.html;
+ window.AtlasCloud=Object.freeze(cloud);
+ const src=URL.createObjectURL(new Blob([payload.js],{type:'text/javascript'})),tag=document.createElement('script');
+ tag.onload=()=>URL.revokeObjectURL(src);
+ tag.onerror=()=>{URL.revokeObjectURL(src);location.reload()};
+ tag.src=src;document.body.appendChild(tag);
+ let hiddenSince=0;
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)hiddenSince=Date.now();
+  else if(hiddenSince&&Date.now()-hiddenSince>300000)location.reload()
+ });
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+}
+gate.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(active||blocked)return;
+ const pair=await ready;
+ if(!pair){gate.reset();status.textContent='请先通过设备配对入口打开。';return}
+ const code=pin.value;if(!/^\d{4}$/.test(code))return;
+ let cooldown={};
+ try{cooldown=JSON.parse(localStorage.getItem('atlas-attempt')||'{}')}catch{}
+ if(cooldown.until>Date.now()){gate.reset();status.textContent='请稍后再试 · '+Math.ceil((cooldown.until-Date.now())/1000)+' 秒';return}
+ active=true;button.disabled=true;button.setAttribute('aria-busy','true');status.textContent='正在验证设备…';
+ try{
+  const {cloud,entry}=await connect(pair,code);
+  pin.value='';status.textContent='正在读取加密地图…';
+  const response=await fetch(entry,{mode:'same-origin',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw error(503);
+  const body=await unzip(await cloud.unpack(entry,await response.arrayBuffer()));
+  try{localStorage.removeItem('atlas-attempt')}catch{}
+  mount(body,cloud)
+ }catch(e){
+  gate.reset();pin.focus();
+  if(e.name==='OperationError'){
+   const n=(cooldown.n||0)+1;
+   try{localStorage.setItem('atlas-attempt',JSON.stringify({n,until:Date.now()+(n>=4?Math.min(900,15*2**(n-4))*1000:0)}))}catch{}
+   status.textContent='设备或口令不匹配，请重试。'
+  }else status.textContent=e.status===401?'设备授权已到期，请更新授权。':'连接失败，请检查网络后重试。';
+  button.disabled=false;button.removeAttribute('aria-busy');active=false
+ }
+});
+})();
+</script>
+</body>
+</html>
